@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
+import { format } from "date-fns";
 import { Suspense } from "react";
-import { getAllPosts, getPostBySlug, getRandomPosts } from "@/lib/posts";
+import { getPostBySlug, getRandomPosts } from "@/lib/posts";
 import { getLikeCount } from "@/lib/likes";
 import PostBlock from "@/app/_components/PostBlock";
 import LikeButton from "@/app/_components/LikeButton";
@@ -8,12 +9,8 @@ import LikeSection from "@/app/_components/LikeSection";
 import CommentList from "@/app/_components/CommentList";
 import CommentForm from "@/app/_components/CommentForm";
 import MorePost from "@/app/_components/MorePost";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 
-export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return posts.map((post) => ({ slug: post.slug }));
-}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -60,12 +57,9 @@ export default async function ThoughtPage({ params }) {
   return (
     <article className="thought page-hero">
       <header className="thought__header">
-        <time className="thought__date">
-          {new Date(post.createdAt).toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
+        {/* Same format as the post cards, e.g. "20th August 2026". */}
+        <time className="thought__date" dateTime={new Date(post.createdAt).toISOString()}>
+          {format(post.createdAt, "do MMMM yyyy")}
         </time>
         <h1>{post.title}</h1>
       </header>
@@ -77,7 +71,8 @@ export default async function ThoughtPage({ params }) {
             alt={post.title}
             height={1000}
             width={1000}
-            sizes="(max-width: 763px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            preload
+            sizes="(max-width: 1100px) 100vw, 1040px"
           />
         </div>
       )}

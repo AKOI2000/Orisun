@@ -1,4 +1,5 @@
 import { Inter } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import Navbar from "@/app/_components/Navbar";
 import Footer from "@/app/_components/Footer";
 
@@ -73,7 +74,7 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    creator: "@codeAlausa", // Remove if you don't have Twitter/X
+    creator: "@codeAlausa",
     images: ["/Orisun2.png"],
   },
 
@@ -95,6 +96,17 @@ export const metadata = {
 export default function PublicLayout({ children }) {
   return (
     <div className={`${inter.variable} site-shell`}>
+      {/* Needed for the comment form's success/error toasts. */}
+      <Toaster
+        toastOptions={{
+          duration: 4000,
+          style: {
+            fontSize: "1.6rem",
+            padding: "1.2rem 2rem",
+            minWidth: "300px",
+          },
+        }}
+      />
       <Navbar />
       <main className="site-shell__main">{children}</main>
       <Footer />

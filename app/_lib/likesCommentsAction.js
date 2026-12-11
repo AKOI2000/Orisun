@@ -1,9 +1,17 @@
 "use server";
 
 import { toggleLike, getLikeCount } from "@/lib/likes";
-import { createComment } from "@/lib/comments";
+import { createComment, approveComment, deleteComment } from "@/lib/comments";
+import { prisma } from "@/lib/prisma";
 import { getOrCreateFingerprint } from "@/app/_lib/fingerprint";
-import { approveComment, deleteComment } from '@/lib/comments';
+import { requireAdmin } from "@/lib/require-admin";
+
+const MAX_NAME_LENGTH = 100;
+const MAX_EMAIL_LENGTH = 254;
+const MAX_CONTENT_LENGTH = 5000;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// --- Public actions ---
 
 export async function toggleLikeAction(postId) {
   const fingerprint = await getOrCreateFingerprint();
@@ -12,13 +20,29 @@ export async function toggleLikeAction(postId) {
   return { liked, count };
 }
 
-export async function submitCommentAction(postId, { name, email, content }) {
-  const cleanName = name?.trim();
-  const cleanEmail = email?.trim();
-  const cleanContent = content?.trim();
+export async function submitCommentAction(postId, { name, email, content } = {}) {
+  const cleanName = typeof name === "string" ? name.trim() : "";
+  const cleanEmail = typeof email === "string" ? email.trim() : "";
+  const cleanContent = typeof content === "string" ? content.trim() : "";
 
   if (!cleanName || !cleanEmail || !cleanContent) {
     throw new Error("All fields are required.");
+  }
+  if (
+    cleanName.length > MAX_NAME_LENGTH ||
+    cleanEmail.length > MAX_EMAIL_LENGTH ||
+    cleanContent.length > MAX_CONTENT_LENGTH ||
+    !EMAIL_PATTERN.test(cleanEmail)
+  ) {
+    throw new Error("Invalid comment.");
+  }
+
+  // Only accept comments on posts that actually exist and are public.
+  const post = typeof postId === "string"
+    ? await prisma.post.findUnique({ where: { id: postId }, select: { published: true } })
+    : null;
+  if (!post?.published) {
+    throw new Error("Post not found.");
   }
 
   // Starts unapproved - won't show publicly until approved from admin.
@@ -30,8 +54,11 @@ export async function submitCommentAction(postId, { name, email, content }) {
   return { ok: true };
 }
 
+// --- Admin-only actions: each checks the session itself ---
 
 export async function approveCommentAction(commentId) {
+  await requireAdmin();
+
   try {
     await approveComment(commentId);
     return { success: true };
@@ -41,6 +68,8 @@ export async function approveCommentAction(commentId) {
 }
 
 export async function deleteCommentAction(commentId) {
+  await requireAdmin();
+
   try {
     await deleteComment(commentId);
     return { success: true };

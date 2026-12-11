@@ -1,26 +1,30 @@
 "use client";
 
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { createPostAction } from "../_lib/post-actions";
 
 export default function NewPostForm() {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
 
   function handleSubmit(e) {
     e.preventDefault();
-    const formData = new FormData(e.target);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     startTransition(async () => {
       try {
-        await createPostAction(formData);
-        // createPostAction redirects on success, so this only
-        // runs if it returned early (e.g. empty title).
-        toast.error("Title is required.");
-      } catch (error) {
-        // Next.js redirects throw internally - let that pass through
-        // rather than treating it as a real failure.
-        if (error?.digest?.startsWith("NEXT_REDIRECT")) throw error;
+        const result = await createPostAction(formData);
+        if (!result.success) {
+          toast.error(result.error);
+          return;
+        }
+        form.reset();
+        toast.success("Post created");
+        router.refresh();
+      } catch {
         toast.error("Something went wrong creating the post.");
       }
     });

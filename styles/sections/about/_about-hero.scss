@@ -1,0 +1,43 @@
+@use "../../utilities/mixin" as *;
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(42rem, 44.5vw, 64rem);
+  margin: 0 7rem 4rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  color: #fff;
+  background: #111;
+
+  @include respond(lg) { margin-inline: 5rem; }
+  @include respond(mdl) { margin-inline: 4rem; min-height: 48rem; }
+  @include respond(mds) { margin-inline: 2rem; min-height: 58rem; }
+
+  &__image { z-index: -2; object-fit: cover; object-position: center 52%; }
+  &__shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,.04) 75%), linear-gradient(90deg, rgba(0,0,0,.18), transparent 70%); }
+  &__content { position: absolute; inset: auto 5.5rem 5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 4rem; }
+  &__eyebrow { display: inline-flex; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; padding: .8rem 1.5rem; margin-bottom: 2rem; font-size: 1.4rem; }
+  h1 { max-width: 11ch; font-size: clamp(4.8rem, 6vw, 8rem); line-height: .98; letter-spacing: -.06em; }
+  p { max-width: 48rem; font-size: clamp(1.6rem, 1.5vw, 2rem); line-height: 1.7; }
+
+  @include respond(mds) {
+    &__content { inset: auto 2.4rem 3rem; display: block; }
+    h1 { font-size: clamp(4.4rem, 12vw, 6.8rem); }
+    p { margin-top: 2rem; }
+  }
+}
+
+.about-journey {
+  display: grid;
+  grid-template-columns: .78fr 1.22fr;
+  gap: 6rem;
+  padding-block: 5rem 8rem;
+
+  .section-header h6 { margin-bottom: 1.5rem; color: #68635e; font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase; }
+  .section-header h2 { font-size: clamp(3rem, 3vw, 4.4rem); letter-spacing: -.05em; }
+  .about-text { gap: 2.5rem; }
+  .about-text p { font-size: 1.8rem; line-height: 2.05; }
+
+  @include respond(mds) { grid-template-columns: 1fr; gap: 3rem; padding-block: 3rem 6rem; }
+}

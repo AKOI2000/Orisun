@@ -1,6 +1,6 @@
 "use client";
 
-import { useTransition } from "react";
+import { useId, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { submitCommentAction } from "@/app/_lib/likesCommentsAction";
@@ -13,6 +13,7 @@ export default function CommentForm({ postId }) {
     formState: { errors },
   } = useForm();
   const [isPending, startTransition] = useTransition();
+  const id = useId();
 
   function onSubmit(data) {
     startTransition(async () => {
@@ -29,20 +30,34 @@ export default function CommentForm({ postId }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="comment-form" noValidate>
       <div className="comment-form__row">
+        <label htmlFor={`${id}-name`} className="comment-form__label">
+          Name
+        </label>
         <input
+          id={`${id}-name`}
           type="text"
-          placeholder="Name"
+          autoComplete="name"
+          maxLength={100}
+          aria-invalid={errors.name ? "true" : "false"}
           {...register("name", { required: "Name is required" })}
         />
         {errors.name && (
-          <span className="comment-form__error">{errors.name.message}</span>
+          <span className="comment-form__error" role="alert">
+            {errors.name.message}
+          </span>
         )}
       </div>
 
       <div className="comment-form__row">
+        <label htmlFor={`${id}-email`} className="comment-form__label">
+          Email <span className="comment-form__hint">(never shown)</span>
+        </label>
         <input
+          id={`${id}-email`}
           type="email"
-          placeholder="Email (not published)"
+          autoComplete="email"
+          maxLength={254}
+          aria-invalid={errors.email ? "true" : "false"}
           {...register("email", {
             required: "Email is required",
             pattern: {
@@ -52,21 +67,31 @@ export default function CommentForm({ postId }) {
           })}
         />
         {errors.email && (
-          <span className="comment-form__error">{errors.email.message}</span>
+          <span className="comment-form__error" role="alert">
+            {errors.email.message}
+          </span>
         )}
       </div>
 
       <div className="comment-form__row">
+        <label htmlFor={`${id}-content`} className="comment-form__label">
+          Comment
+        </label>
         <textarea
-          rows={4}
+          id={`${id}-content`}
+          rows={5}
+          maxLength={5000}
           placeholder="Say something…"
+          aria-invalid={errors.content ? "true" : "false"}
           {...register("content", {
             required: "Comment cannot be empty",
             minLength: { value: 2, message: "Say a little more than that" },
           })}
         />
         {errors.content && (
-          <span className="comment-form__error">{errors.content.message}</span>
+          <span className="comment-form__error" role="alert">
+            {errors.content.message}
+          </span>
         )}
       </div>
 

@@ -1,6 +1,7 @@
 import { format } from "date-fns";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 import Link from "next/link";
+import { FALLBACK_COVER } from "@/app/_lib/images";
 
 function HorizontalThoughtsCard({ post }) {
   return (
@@ -8,7 +9,7 @@ function HorizontalThoughtsCard({ post }) {
       <Link href={`/thoughts/${post.slug}`} className="horizontal-thought">
         <div className="horizontal-thought__img-box">
           <Image
-            src={post?.coverImage}
+            src={post.coverImage || FALLBACK_COVER}
             alt={post.title}
             width={400}
             height={400}

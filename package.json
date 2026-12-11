@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sass-dev": "sass --watch public/sass/main.scss:app/index.css",
+    "sass-dev": "sass --watch styles/main.scss:app/index.css",
+    "sass-build": "sass styles/main.scss:app/index.css",
     "locale": "next build && next start"
   },
   "dependencies": {
@@ -17,10 +18,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
-    "@vercel/blob": "^2.5.0",
-    "bcryptjs": "^3.0.3",
     "cloudinary": "^2.10.0",
-    "crypto": "^1.0.1",
     "date-fns": "^4.4.0",
     "framer-motion": "^12.42.2",
     "nanoid": "^5.1.16",

@@ -26,7 +26,9 @@ The name reflects what this site is—a place where ideas begin, evolve, and are
 ## Tech Stack
 
 - **Framework:** Next.js
-- **Styling:** SCSS Modules
+- **Styling:** SCSS (sources in `styles/`, compiled to `app/index.css`)
+- **Database:** PostgreSQL via Prisma
+- **Media:** Cloudinary
 - **Animations:** Framer Motion
 - **UI & Interaction:** dnd-kit
 - **Language:** Javascript
@@ -42,6 +44,25 @@ npm run dev
 ```
 
 Open http://localhost:3000 in your browser.
+
+To work on styles, run `npm run sass-dev` alongside `npm run dev`.
+
+## Environment variables
+
+Create a `.env` file with:
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Pooled Postgres connection used by the app |
+| `DIRECT_URL` | Direct (non-pooled) connection used for migrations |
+| `SESSION_SECRET` | Long random string used to sign admin sessions |
+| `ADMIN_USERNAME` | Admin login username |
+| `ADMIN_PASSWORD` | Admin login password |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary account for uploads |
+| `CLOUDINARY_API_KEY` | |
+| `CLOUDINARY_API_SECRET` | |
+
+Admin login is disabled unless `SESSION_SECRET`, `ADMIN_USERNAME` and `ADMIN_PASSWORD` are all set. Changing any of them signs out every existing session.
 
 ## License
 

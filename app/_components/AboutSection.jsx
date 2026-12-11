@@ -1,36 +1,38 @@
 import Image from "next/image";
 import Link from "next/link";
-import AnimatedBtn from "./AnimatedBtn";
 
+// Home page intro to the name and the site, linking to the About page.
 function AboutSection() {
   return (
-    <section className="container">
-      <div className="about-section">
-        <div className="about-section__img-box">
+    <section className="container home-about-wrap" aria-labelledby="home-about-heading">
+      <div className="home-about">
+        <div className="home-about__mark">
           <Image
-            src={"/Orisun2.png"}
+            src="/Orisun.png"
             alt="Orisun"
-            fill
-            sizes="(max-width: 763px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            width={791}
+            height={168}
+            sizes="(max-width: 768px) 280px, 380px"
+            className="home-about__logo"
           />
+          <p className="home-about__ety">
+            orí + ìsun <span>/ō.ɾí.ꜜsũ̄/</span>
+          </p>
         </div>
-        <div className="about-section__text-box">
-          <div className="text">
-            <h2>How this came about</h2>
-            <p>
-              If you&apos;re here reading this, welcome to the source. Welcome
-              to my thoughts, and do not panic or unfriend me.
-            </p>
-          </div>
 
-          <div style={{ display: "inlineBlock",  }}>
-            <AnimatedBtn
-              primaryText="About Us"
-              secondaryText="About Us"
-              href="/about"
-              className="transparent"
-            />
-          </div>
+        <div className="home-about__body">
+          <p className="home-about__tag">How this came about</p>
+          <h2 id="home-about-heading" className="home-about__title">
+            Welcome to the source.
+          </h2>
+          <p className="home-about__text">
+            Orisun means &ldquo;source&rdquo; in Yoruba, and it&rsquo;s a
+            tribute to my late mom. This is not a blog. It is a personal
+            journal: a space where thoughts flow without filters.
+          </p>
+          <Link href="/about" className="home-about__cta">
+            About me <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>

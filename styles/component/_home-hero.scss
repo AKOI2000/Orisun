@@ -1,0 +1,316 @@
+@use "../utilities/mixin" as *;
+@use "../base/reset" as *;
+
+.page-hero {
+  padding: 10rem 7rem 5rem;
+
+  @include respond(lg) {
+    padding: 10rem 5rem 7rem;
+  }
+
+  @include respond(mdxl) {
+    padding: 10rem 4rem 5rem;
+  }
+
+  @include respond(mds) {
+    padding: 12rem 3rem 7rem;
+  }
+
+  @include respond(sm) {
+    padding: 12rem 3rem 7rem;
+  }
+
+  @include respond(xs) {
+    padding: 12rem 2rem 7rem;
+  }
+
+  &-heading {
+    padding: 2rem 0 1rem;
+    margin-bottom: 2rem;
+    text-transform: capitalize;
+    border-bottom: 2px solid var(--admin-border);
+    font-weight: 900;
+  }
+}
+
+.home-empty {
+  color: var(--darker-grey);
+}
+
+///////////// Cinematic hero: the latest post's cover, full width
+
+.home-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 78vh;
+  min-height: 62rem;
+  max-height: 90rem;
+  border-radius: 2rem;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+
+  @include respond(md) {
+    height: auto;
+    min-height: 70rem;
+  }
+
+  &__image {
+    object-fit: cover;
+    z-index: -2;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  // Darkens the lower part so white text stays readable on any photo.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0) 25%,
+      rgba(0, 0, 0, 0.55) 62%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+  }
+
+  &:hover &__image {
+    transform: scale(1.03);
+  }
+
+  &:hover &__cta {
+    background: var(--color-accent-light);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--foreground);
+    outline-offset: 4px;
+  }
+
+  &__top {
+    position: absolute;
+    top: 2.8rem;
+    left: 3.6rem;
+    right: 3.6rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1.2rem;
+
+    @include respond(md) {
+      top: 2rem;
+      left: 2rem;
+      right: 2rem;
+    }
+  }
+
+  &__pill {
+    padding: 0.8rem 1.4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: #fff;
+
+    @include respond(md) {
+      font-size: 1.6rem;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 5.6rem;
+    align-items: end;
+    padding: 0 4.8rem 4.8rem;
+
+    @include respond(lg) {
+      grid-template-columns: 1fr;
+      gap: 2.4rem;
+    }
+
+    @include respond(md) {
+      padding: 0 2.4rem 3.2rem;
+      gap: 2rem;
+    }
+  }
+
+  &__title {
+    font-size: clamp(4.8rem, 5vw, 7.2rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    color: #fff;
+    text-wrap: balance;
+
+    @include respond(md) {
+      font-size: clamp(4.4rem, 11vw, 6rem);
+    }
+
+    // Medium titles (25-48 characters): one step down.
+    &--medium {
+      font-size: clamp(4.2rem, 4vw, 5.6rem);
+
+      @include respond(md) {
+        font-size: clamp(3.8rem, 9vw, 4.8rem);
+      }
+    }
+
+    // Long titles (49+ characters): two steps down.
+    &--long {
+      font-size: clamp(3.6rem, 3.2vw, 4.6rem);
+      line-height: 1.08;
+
+      @include respond(md) {
+        font-size: clamp(3.4rem, 8vw, 4rem);
+      }
+    }
+  }
+
+  &__excerpt {
+    font-size: 1.8rem;
+    line-height: 1.7;
+    color: #e6e6e6;
+    margin-bottom: 2.8rem;
+    // Long excerpts shouldn't push the panel taller than the screen.
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    @include respond(md) {
+      font-size: 2rem;
+      margin-bottom: 2.4rem;
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.6rem 2.8rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--foreground);
+    font-size: 1.6rem;
+    font-weight: 600;
+    transition: background 0.25s ease;
+
+    @include respond(md) {
+      font-size: 2rem;
+      padding: 1.8rem 3rem;
+    }
+  }
+}
+
+///////////// Recent thoughts: numbered text list under the hero
+
+.home-recent {
+  margin-top: 7.2rem;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 1.6rem;
+    border-bottom: 1px solid var(--foreground);
+
+    h2 {
+      font-size: 2.8rem;
+      letter-spacing: -0.02em;
+      color: var(--foreground);
+
+      @include respond(md) {
+        font-size: 3.2rem;
+      }
+    }
+  }
+
+  &__all {
+    font-size: 1.6rem;
+
+    @include respond(md) {
+      font-size: 2rem;
+    }
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 8rem 1fr 20rem 4rem;
+    align-items: center;
+    width: 100%;
+    padding: 2.8rem 0;
+    border-bottom: 1px solid var(--admin-border);
+    color: var(--foreground);
+
+    @include respond(md) {
+      grid-template-columns: 5.6rem 1fr 3rem;
+      padding: 2.4rem 0;
+    }
+
+    &:hover .home-recent__arrow {
+      transform: translateX(0.6rem);
+    }
+
+    &:hover .home-recent__title {
+      color: var(--darker-grey);
+    }
+  }
+
+  &__num {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--darker-grey);
+
+    @include respond(md) {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    transition: color 0.2s ease;
+
+    @include respond(md) {
+      font-size: 2.6rem;
+    }
+  }
+
+  &__date {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--darker-grey);
+    text-align: right;
+
+    @include respond(md) {
+      display: none;
+    }
+  }
+
+  &__arrow {
+    font-size: 2.2rem;
+    text-align: right;
+    transition: transform 0.2s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__image,
+  .home-recent__arrow {
+    transition: none;
+  }
+
+  .home-hero:hover .home-hero__image {
+    transform: none;
+  }
+}

@@ -4,7 +4,7 @@ import NewPostForm from "@/app/_components/NewPostForm";
 import DeletePostButton from "@/app/_components/DeletePostButton";
 import Pagination from "@/app/_components/Pagination";
 import FilterTabs from "@/app/_components/FilterTabs";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 
 const PAGE_SIZE = 10;
 const STATUS_TABS = [
@@ -15,8 +15,17 @@ const STATUS_TABS = [
 
 export default async function AdminPostsPage({ searchParams }) {
   const params = await searchParams;
-  const status = params.status || "all";
-  const page = Number(params.page) || 1;
+  // Unknown values fall back to "all" rather than silently filtering to drafts.
+  const status = STATUS_TABS.some((tab) => tab.value === params.status)
+    ? params.status
+    : "all";
+  // Only accept a sane whole number - a negative, fractional or infinite
+  // page would become an invalid `skip` and make Prisma throw.
+  const requestedPage = Math.floor(Number(params.page));
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? Math.min(requestedPage, 100_000)
+      : 1;
 
   const { posts, totalCount } = await getAllPostsForAdmin({
     status,
@@ -42,7 +51,8 @@ export default async function AdminPostsPage({ searchParams }) {
 
       <div className="admin-posts__list">
         {posts.map((post) => (
-          <Link href={`/admin/${post.id}`} key={post.id} className="admin-posts__row">
+          <div key={post.id} className="admin-posts__row">
+            <Link href={`/admin/${post.id}`} className="admin-posts__row-link">
             <Image
               src={
                 post.coverImage
@@ -60,8 +70,9 @@ export default async function AdminPostsPage({ searchParams }) {
             >
               {post.published ? "Published" : "Draft"}
             </span>
+            </Link>
             <DeletePostButton postId={post.id} afterDelete="refresh" />
-          </Link>
+          </div>
         ))}
       </div>
 

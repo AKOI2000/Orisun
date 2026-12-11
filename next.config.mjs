@@ -7,8 +7,9 @@ const nextConfig = {
   },
   experimental: {
     serverActions: {
-      bodySizeLimit: "100mb",
-      allowedOrigins: ["*"],
+      // Files go through /api/upload, not Server Actions - actions only
+      // carry form fields and block JSON, so a small limit is plenty.
+      bodySizeLimit: "2mb",
       timeout: 120,
     },
   },

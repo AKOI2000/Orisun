@@ -1,6 +1,7 @@
 import { format } from "date-fns";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 import Link from "next/link";
+import { FALLBACK_COVER } from "@/app/_lib/images";
 
 function ThoughtsCard({ post }) {
   return (
@@ -8,7 +9,7 @@ function ThoughtsCard({ post }) {
       <Link href={`/thoughts/${post.slug}`} className="thought-card">
         <div className="thought-card__img-box">
           <Image
-            src={post?.coverImage}
+            src={post.coverImage || FALLBACK_COVER}
             alt={post.title}
             width={400}
             height={400}
@@ -16,9 +17,11 @@ function ThoughtsCard({ post }) {
           />
         </div>
         <div className="thought-card__info">
-          <p className="date">{format(post.createdAt, "do MMMM yyyy")}</p>
-          <h5>{post.title}</h5>
-          <p className="desc">{post?.excerpt}</p>
+          <time className="date" dateTime={new Date(post.createdAt).toISOString()}>
+            {format(post.createdAt, "do MMMM yyyy")}
+          </time>
+          <h2>{post.title}</h2>
+          {post.excerpt && <p className="desc">{post.excerpt}</p>}
         </div>
       </Link>
     </>
