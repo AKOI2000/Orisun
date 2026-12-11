@@ -1,38 +1,68 @@
 @use "../../base/reset" as *;
 @use "../../utilities/mixin" as *;
 
+// Reading page. Below the `md` breakpoint the root font size drops to 50%
+// (1rem = 8px), so text sizes are bumped there to stay readable on phones.
+
 .thought {
-  max-width: 68rem;
+  max-width: 104rem; // the cover may run wider than the text
   margin: 0 auto;
   padding-bottom: 8rem;
 
+  // Everything except the cover sits in one comfortable reading column
+  // (~65-75 characters per line).
+  &__header,
+  &__body,
+  &__like,
+  &__comments,
+  .more-posts {
+    max-width: 68rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   &__header {
     text-align: center;
-    margin-bottom: 3.2rem;
+    margin-bottom: 4.8rem;
 
     h1 {
-      font-size: 3.6rem;
+      font-size: 5.2rem;
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-top: 0.8rem;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-top: 1.2rem;
+      color: var(--foreground);
+      text-wrap: balance;
+
+      @include respond(md) {
+        font-size: 4.4rem;
+      }
 
       @include respond(sm) {
-        font-size: 3rem;
+        font-size: 3.8rem;
       }
     }
   }
 
   &__date {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--grey);
+    letter-spacing: 0.02em;
+    color: var(--darker-grey);
+
+    @include respond(md) {
+      font-size: 1.7rem;
+    }
   }
 
   &__cover {
-    margin-bottom: 4rem;
+    margin-bottom: 5.6rem;
+    border-radius: 1.2rem;
+    overflow: hidden;
+
+    @include respond(md) {
+      margin-bottom: 4rem;
+    }
 
     img {
       width: 100%;
@@ -42,9 +72,14 @@
   }
 
   &__body {
-    font-size: 1.7rem;
+    font-size: 1.9rem;
     line-height: 1.75;
     color: var(--foreground-light);
+
+    @include respond(md) {
+      font-size: 2.2rem; // ~17.6px
+      line-height: 1.7;
+    }
   }
 }
 
@@ -52,46 +87,67 @@
 
 .thought-block {
   &--paragraph {
-    margin-bottom: 2.4rem;
-    line-height: 2;
+    // Override the global <p> size so paragraphs inherit the body size.
+    font-size: inherit;
+    line-height: inherit;
+    margin-bottom: 1.5em;
+    // Keep the line breaks typed into the editor.
+    white-space: pre-wrap;
+    text-wrap: pretty;
   }
 
   &--quote {
-    margin: 4rem auto;
-    max-width: 52rem;
+    margin: 5.6rem auto;
+    max-width: 56rem;
     text-align: center;
 
     p {
-      font-size: 2.2rem;
+      font-size: 2.6rem;
       font-style: italic;
       font-weight: 500;
       color: var(--foreground);
       line-height: 1.4;
+      white-space: pre-wrap;
+      text-wrap: balance;
+
+      @include respond(md) {
+        font-size: 2.8rem;
+      }
     }
 
     cite {
       display: block;
       margin-top: 1.2rem;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       font-style: normal;
-      color: var(--grey);
+      color: var(--darker-grey);
+
+      @include respond(md) {
+        font-size: 1.7rem;
+      }
     }
   }
 
   &--image {
-    margin: 4rem 0;
+    margin: 4.8rem 0;
 
     img {
       width: 100%;
       height: auto;
       display: block;
+      border-radius: 0.8rem;
     }
 
     figcaption {
-      margin-top: 1rem;
-      font-size: 1.3rem;
-      color: var(--grey);
+      margin-top: 1.2rem;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: var(--darker-grey);
       text-align: center;
+
+      @include respond(md) {
+        font-size: 1.7rem;
+      }
     }
   }
 
@@ -107,9 +163,13 @@
   }
 
   &__music-label {
-    font-size: 1.3rem;
-    color: var(--grey);
+    font-size: 1.4rem;
+    color: var(--darker-grey);
     margin-bottom: 0.8rem;
+
+    @include respond(md) {
+      font-size: 1.7rem;
+    }
   }
 }
 
@@ -117,7 +177,6 @@
   margin: 6rem 0 0;
 
   h4 {
-    // font-size: 2.8rem;
     font-weight: 700;
     text-align: center;
     margin-bottom: 2.4rem;

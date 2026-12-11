@@ -29,7 +29,7 @@ export default function PostBlock({ block }) {
           alt={content.alt || ""}
           height={400}
           width={400}
-          sizes="(max-width: 763px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          sizes="(max-width: 763px) 100vw, 680px"
         />
         {content.caption && <figcaption>{content.caption}</figcaption>}
       </figure>

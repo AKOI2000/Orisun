@@ -22,43 +22,9 @@
     p {
         color: var(--admin-border);
         font-weight: 300;
+        margin-top: 0.4rem;
     }
 
-    small {
-      font-size: 1.1rem;
-      font-weight: 200;
-      color: var(--admin-border);
-    }
-  }
-
-  &-form {
-    display: flex;
-    position: relative;
-    max-width: 40rem;
-    margin-bottom: .7rem;
-    margin-top: 1rem;
-    input {
-      width: 100%;
-      padding: 1.5rem 2rem;
-      border-radius: 1.2rem;
-    }
-    button {
-      position: absolute;
-      right: 1%;
-      top: 10%;
-      height: 80%;
-      border-radius: .8rem;
-      padding: 1rem 2rem;
-      background-color: var(--foreground);
-      color: var(--whiter-smoke);
-      transition: all .4s ease-in-out;
-
-      &:hover{
-        background: var(--foreground-light);
-        color: var(--white-smoke);
-        transform: scale(0.98);
-      }
-    }
   }
 
   &-nav {

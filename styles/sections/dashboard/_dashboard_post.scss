@@ -357,6 +357,7 @@
   }
 
   &__content {
+    white-space: pre-wrap; // keep the commenter's line breaks
     font-size: 1.4rem;
     line-height: 1.5;
     color: var(--foreground-light);

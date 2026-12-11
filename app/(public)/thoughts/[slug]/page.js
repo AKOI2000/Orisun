@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { format } from "date-fns";
 import { Suspense } from "react";
 import { getPostBySlug, getRandomPosts } from "@/lib/posts";
 import { getLikeCount } from "@/lib/likes";
@@ -56,12 +57,9 @@ export default async function ThoughtPage({ params }) {
   return (
     <article className="thought page-hero">
       <header className="thought__header">
-        <time className="thought__date">
-          {new Date(post.createdAt).toLocaleDateString("en-US", {
-            month: "long",
-            day: "numeric",
-            year: "numeric",
-          })}
+        {/* Same format as the post cards, e.g. "20th August 2026". */}
+        <time className="thought__date" dateTime={new Date(post.createdAt).toISOString()}>
+          {format(post.createdAt, "do MMMM yyyy")}
         </time>
         <h1>{post.title}</h1>
       </header>
@@ -73,7 +71,8 @@ export default async function ThoughtPage({ params }) {
             alt={post.title}
             height={1000}
             width={1000}
-            sizes="(max-width: 763px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            preload
+            sizes="(max-width: 1100px) 100vw, 1040px"
           />
         </div>
       )}

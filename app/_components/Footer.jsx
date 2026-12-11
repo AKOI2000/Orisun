@@ -10,19 +10,8 @@ export default function Footer() {
       <div className="container">
         <div className="footer-footer">
           <div className="footer-cta">
-            <h4>Never miss my thoughts</h4>
-            <p>Subscribe to read my thoughts or not.</p>
-
-            <form action="" className="footer-form">
-              <input
-                type="email"
-                name=""
-                id=""
-                placeholder="example@gmail.com"
-              />
-              <button type="submit">Submit</button>
-            </form>
-            <small>*I might sell your data though</small>
+            <h4>Orisun</h4>
+            <p>A place where I write what I think.</p>
           </div>
           <div className="footer-nav">
             <div className="footer-nav__nav">
