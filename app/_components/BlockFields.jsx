@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { uploadFile, deleteFile } from "../_lib/block-helpers";
+import { uploadFile } from "../_lib/block-helpers";
 import Image from "next/image";
 
-export default function BlockFields({ block, onChange }) {
+export default function BlockFields({ block, onChange, onDiscardFile }) {
   const content = block.content;
   const [uploading, setUploading] = useState(false);
 
@@ -20,11 +20,10 @@ export default function BlockFields({ block, onChange }) {
       const { url, publicId, resourceType } = await uploadFile(file);
       onChange({ ...content, url, publicId, resourceType });
 
-      // If this block already had a file, this upload replaced it -
-      // clean up the old one now that the new one is safely saved.
-      if (previousPublicId) {
-        deleteFile(previousPublicId, previousResourceType);
-      }
+      // This upload replaced the block's previous file. BlockList decides
+      // when it's safe to delete: right away if it was never saved, or
+      // after the next successful save if the saved post still uses it.
+      onDiscardFile?.(previousPublicId, previousResourceType);
     } catch {
       alert("Upload failed. Try again.");
     } finally {

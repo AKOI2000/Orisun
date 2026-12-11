@@ -2,7 +2,7 @@ import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import BlockFields from './BlockFields';
 
-export default function SortableBlock({ block, onChange, onRemove }) {
+export default function SortableBlock({ block, onChange, onRemove, onDiscardFile }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: block.id,
   });
@@ -26,7 +26,7 @@ export default function SortableBlock({ block, onChange, onRemove }) {
           Remove
         </button>
       </div>
-      <BlockFields block={block} onChange={onChange} />
+      <BlockFields block={block} onChange={onChange} onDiscardFile={onDiscardFile} />
     </div>
   );
 }

@@ -2,8 +2,12 @@ import { NextResponse } from 'next/server';
 import { ADMIN_COOKIE_NAME, isValidSessionToken } from '@/lib/auth';
 
 // Middleware runs on the Edge Runtime by default, which doesn't have
-// Node's 'crypto' module or support bcryptjs - both of which lib/auth.js
-// needs. Forcing the Node.js runtime here gives us the full environment.
+// Node's 'crypto' module, which lib/auth.js needs. Forcing the Node.js
+// runtime here gives us the full environment.
+//
+// This only redirects page visits - it is NOT the security boundary.
+// Server Actions and /api routes check the session themselves via
+// lib/require-admin.js.
 export const runtime = 'nodejs';
 
 export function middleware(request) {

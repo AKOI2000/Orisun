@@ -133,6 +133,18 @@
       border: 1px solid var(--foreground-light);
     }
   }
+
+  // The clickable part of a row. The Delete button sits beside it rather
+  // than inside it - a button inside a link is invalid HTML, and its
+  // clicks would bubble up and trigger the link's navigation.
+  &__row-link {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
 }
 
 .status-badge {
