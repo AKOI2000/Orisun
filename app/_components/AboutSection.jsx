@@ -23,7 +23,7 @@ function AboutSection() {
             </p>
           </div>
 
-          <div style={{ display: "inlineBlock",  }}>
+          <div style={{ display: "inline-block" }}>
             <AnimatedBtn
               primaryText="About Us"
               secondaryText="About Us"

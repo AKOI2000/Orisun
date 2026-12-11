@@ -1,4 +1,3 @@
-import { format } from "date-fns";
 
 export default function CommentList({ comments }) {
   if (comments.length === 0) {
@@ -20,7 +19,6 @@ export default function CommentList({ comments }) {
                 year: "numeric",
               })}
 
-              {/* {format(comment.createdAt, "mmm d yyyy")} */}
             </time>
           </div>
           <p className="comment-list__content">{comment.content}</p>

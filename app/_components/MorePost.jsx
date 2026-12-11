@@ -1,4 +1,3 @@
-import ThoughtsCard from "@/app/_components/ThoughtsCard";
 import HorizontalThoughtsCard from "./HorizontalThoughtsCard";
 
 export default function MorePost({ posts = [] }) {

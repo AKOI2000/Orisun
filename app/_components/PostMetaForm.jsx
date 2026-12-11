@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { updatePostAction, updateCoverImageAction } from "../_lib/post-actions";
 import { uploadFile, deleteFile } from "../_lib/block-helpers";
@@ -8,6 +9,7 @@ import Image from "next/image";
 
 export default function PostMetaForm({ post }) {
   const [isPending, startTransition] = useTransition();
+  const router = useRouter();
   const [coverImage, setCoverImage] = useState({
     url: post.coverImage,
     publicId: post.coverImagePublicId,
@@ -21,12 +23,14 @@ export default function PostMetaForm({ post }) {
 
     startTransition(async () => {
       try {
-        await updatePostAction(post.id, formData);
+        const result = await updatePostAction(post.id, formData);
+        if (!result.success) {
+          toast.error(result.error);
+          return;
+        }
         toast.success("Post updated");
-      } catch (error) {
-        // Next.js redirects throw internally - let that pass through
-        // rather than treating it as a real failure.
-        if (error?.digest?.startsWith("NEXT_REDIRECT")) throw error;
+        router.refresh();
+      } catch {
         toast.error("Something went wrong saving the post.");
       }
     });

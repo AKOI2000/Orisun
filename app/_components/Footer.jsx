@@ -36,13 +36,14 @@ export default function Footer() {
               <a
                 href="https://www.instagram.com/olayinkaalausa/"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 Instagram <FaInstagram />
               </a>
-              <a href="https://www.linkedin.com/in/codealausa" target="_blank">
+              <a href="https://www.linkedin.com/in/codealausa" target="_blank" rel="noopener noreferrer">
                 LinkedIn <FaLinkedinIn />
               </a>
-              <a href="https://github.com/AKOI2000" target="_blank">
+              <a href="https://github.com/AKOI2000" target="_blank" rel="noopener noreferrer">
                 Github <FaGithub />
               </a>
             </div>

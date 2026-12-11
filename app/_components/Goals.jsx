@@ -9,6 +9,7 @@ function Goals() {
             src="/ben-weber-uj3OTNT0sRM-unsplash.webp"
             alt="Orisun Goals"
             fill
+            sizes="100vw"
           />
           <div className="overlay" />
 
@@ -34,7 +35,7 @@ function Goals() {
             </p>
             <p>
               If something here makes you think, or smile, or pause for a
-              second, then the goal is being acheived.
+              second, then the goal is being achieved.
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { getAllPosts, getPostBySlug, getRandomPosts } from "@/lib/posts";
+import { getPostBySlug, getRandomPosts } from "@/lib/posts";
 import { getLikeCount } from "@/lib/likes";
 import PostBlock from "@/app/_components/PostBlock";
 import LikeButton from "@/app/_components/LikeButton";
@@ -10,10 +10,6 @@ import CommentForm from "@/app/_components/CommentForm";
 import MorePost from "@/app/_components/MorePost";
 import Image from "next/image";
 
-export async function generateStaticParams() {
-  const posts = await getAllPosts();
-  return posts.map((post) => ({ slug: post.slug }));
-}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

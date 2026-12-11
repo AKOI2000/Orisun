@@ -7,7 +7,7 @@ function Ethmology() {
         <div className="grid-col-2">
           <div className="section-header">
             <h6>The Origin</h6>
-            <h4>Ethmology</h4>
+            <h4>Etymology</h4>
           </div>
 
           <div className="about-text">
@@ -20,7 +20,7 @@ function Ethmology() {
             />
             <p>From orí (“head”) + ìsun (“flow; spring”).</p>
             <h5>
-              Pronounciation <span>/ō.ɾí.ꜜsũ̄/</span>
+              Pronunciation <span>/ō.ɾí.ꜜsũ̄/</span>
             </h5>
 
             <h6>Noun</h6>

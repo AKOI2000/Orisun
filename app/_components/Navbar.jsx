@@ -8,37 +8,33 @@ import Navlink from "./Navlink";
 import MobileNav from "./MobileNav";
 
 function Navbar() {
-  const [responsive, setResponsive] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const isNavigating = useRef(false);
+  const lastScrollY = useRef(0);
   const pathname = usePathname();
 
-  // reset on every new page
-  useEffect(() => {
-    isNavigating.current = false;
+  // Show the navbar again on every new page. Adjusting state during render
+  // (instead of in an effect) avoids an extra render pass.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setHidden(false);
-  }, [pathname]);
+  }
 
+  // Hide while scrolling down past the top, show again when scrolling up.
+  // The last position lives in a ref, so the listener is attached once
+  // rather than torn down and re-added on every scroll event.
   useEffect(() => {
+    lastScrollY.current = window.scrollY;
+
     const handleScroll = () => {
-      if (isNavigating.current) return; // pause during navigation
-
       const currentScrollY = window.scrollY;
-
-      if (currentScrollY > lastScrollY && currentScrollY > 80) {
-        setHidden(true);
-        setResponsive(false);
-      } else {
-        setHidden(false);
-      }
-
-      setLastScrollY(currentScrollY);
+      setHidden(currentScrollY > lastScrollY.current && currentScrollY > 80);
+      lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <motion.header

@@ -15,7 +15,10 @@ const STATUS_TABS = [
 
 export default async function AdminPostsPage({ searchParams }) {
   const params = await searchParams;
-  const status = params.status || "all";
+  // Unknown values fall back to "all" rather than silently filtering to drafts.
+  const status = STATUS_TABS.some((tab) => tab.value === params.status)
+    ? params.status
+    : "all";
   // Only accept a sane whole number - a negative, fractional or infinite
   // page would become an invalid `skip` and make Prisma throw.
   const requestedPage = Math.floor(Number(params.page));
