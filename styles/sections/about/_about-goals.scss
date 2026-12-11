@@ -1,30 +1,29 @@
 @use "../../utilities/mixin" as *;
-@use "../../base/reset" as *;
 
 .goals {
-  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5rem;
+  margin: 0 7rem 3rem;
+  padding: 7rem 6.4rem;
+  border-radius: 2rem;
+  background: #c9bfb4;
+  color: #080808;
 
-  img {
-    object-fit: cover;
-    z-index: 0;
+  &__intro { display: grid; grid-template-columns: .78fr 1.22fr; gap: 6rem; }
+  .section-header h6 { margin-bottom: 1.5rem; color: #57534f; font-size: 1.6rem; letter-spacing: .08em; text-transform: uppercase; }
+  .section-header h2 { font-size: clamp(3.4rem, 3vw, 4.5rem); letter-spacing: -.05em; }
+  .about-text { gap: 2rem; }
+  .about-text p { font-size: 1.7rem; line-height: 1.8; }
+  &__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-top: 3rem; border-top: 1px solid rgba(0,0,0,.3); list-style: none; }
+  &__list li span { display: block; margin-bottom: 1.2rem; font-size: 1.4rem; color: #57534f; }
+  &__list h3 { font-size: clamp(2.4rem, 2.3vw, 3.2rem); letter-spacing: -.04em; }
+  &__closing { max-width: 70rem; font-size: 2.2rem; font-weight: 500; line-height: 1.65; }
+
+  @include respond(mds) {
+    margin-inline: 2rem; padding: 4rem 2.5rem; gap: 3.5rem;
+    &__intro { grid-template-columns: 1fr; gap: 2.5rem; }
+    &__list { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; }
+    &__closing { font-size: 1.8rem; }
   }
-
-  .overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-  }
-
-  .section-header,
-  .about-text {
-    z-index: 2;
-    color: var(--whiter-smoke);
-  }
-
-  .about-text{
-    background-color: var(--color-red);
-    padding: 2rem;
-  }
-
-  
 }

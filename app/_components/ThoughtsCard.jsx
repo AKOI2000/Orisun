@@ -17,8 +17,10 @@ function ThoughtsCard({ post }) {
           />
         </div>
         <div className="thought-card__info">
-          <p className="date">{format(post.createdAt, "do MMMM yyyy")}</p>
-          <h5>{post.title}</h5>
+          <time className="date" dateTime={new Date(post.createdAt).toISOString()}>
+            {format(post.createdAt, "do MMMM yyyy")}
+          </time>
+          <h2>{post.title}</h2>
           {post.excerpt && <p className="desc">{post.excerpt}</p>}
         </div>
       </Link>

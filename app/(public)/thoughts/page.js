@@ -19,12 +19,17 @@ async function page({ searchParams }) {
       : 1;
 
   return (
-    <>
-      <section className="page-hero">
-        <h1 className="page-hero-heading">Thoughts.</h1>
+    <section className="thoughts-page page-hero">
+      <header className="thoughts-page__intro">
+        <p className="thoughts-page__eyebrow">The journal</p>
+        <h1>Thoughts<span>.</span></h1>
+        <p className="thoughts-page__description">
+          Notes on the things I love, the things I notice, and whatever else
+          finds its way here.
+        </p>
+      </header>
         <ThoughtsLayout page={currentPage} />
-      </section>
-    </>
+    </section>
   );
 }
 
