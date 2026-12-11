@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 import { format } from "date-fns";
 import Link from "next/link";
 import { FALLBACK_COVER } from "@/app/_lib/images";

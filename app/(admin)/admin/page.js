@@ -4,7 +4,7 @@ import NewPostForm from "@/app/_components/NewPostForm";
 import DeletePostButton from "@/app/_components/DeletePostButton";
 import Pagination from "@/app/_components/Pagination";
 import FilterTabs from "@/app/_components/FilterTabs";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 
 const PAGE_SIZE = 10;
 const STATUS_TABS = [

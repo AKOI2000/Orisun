@@ -8,7 +8,7 @@ import LikeSection from "@/app/_components/LikeSection";
 import CommentList from "@/app/_components/CommentList";
 import CommentForm from "@/app/_components/CommentForm";
 import MorePost from "@/app/_components/MorePost";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 
 
 export async function generateMetadata({ params }) {

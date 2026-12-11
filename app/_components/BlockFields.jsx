@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { uploadFile } from "../_lib/block-helpers";
-import Image from "next/image";
+import Image from "@/app/_components/PostImage";
 
 export default function BlockFields({ block, onChange, onDiscardFile }) {
   const content = block.content;
