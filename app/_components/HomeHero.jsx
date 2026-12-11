@@ -6,6 +6,13 @@ import { FALLBACK_COVER } from "@/app/_lib/images";
 
 const RECENT_COUNT = 5;
 
+// Longer titles get a smaller size so they don't swamp the panel.
+function titleSizeClass(title) {
+  if (title.length > 48) return "home-hero__title--long";
+  if (title.length > 24) return "home-hero__title--medium";
+  return "";
+}
+
 function formatDate(date) {
   return format(date, "do MMMM yyyy");
 }
@@ -45,7 +52,9 @@ async function HomeHero() {
         </div>
 
         <div className="home-hero__content">
-          <h2 className="home-hero__title">{latest.title}</h2>
+          <h2 className={`home-hero__title ${titleSizeClass(latest.title)}`}>
+            {latest.title}
+          </h2>
           <div className="home-hero__side">
             {latest.excerpt && <p className="home-hero__excerpt">{latest.excerpt}</p>}
             <span className="home-hero__cta">
