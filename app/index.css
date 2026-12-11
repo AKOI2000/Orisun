@@ -1304,62 +1304,180 @@ h1 {
 }
 
 .footer {
-  background: var(--foreground);
-  color: var(--whiter-smoke);
+  background: #c8beb3;
+  color: var(--foreground);
+  padding: 8rem 7rem 4rem;
 }
-.footer-footer {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  margin-bottom: 5rem;
-  gap: 3rem;
-}
-@media (max-width: 768px) {
-  .footer-footer {
-    grid-template-columns: 1fr;
+@media (max-width: 1024px) {
+  .footer {
+    padding: 8rem 5rem 4rem;
   }
 }
-.footer-cta h4 {
-  font-weight: 600;
+@media (max-width: 768px) {
+  .footer {
+    padding: 6.4rem 3rem 4rem;
+  }
 }
-.footer-cta p {
-  color: var(--admin-border);
-  font-weight: 300;
-  margin-top: 0.4rem;
+@media (max-width: 360px) {
+  .footer {
+    padding: 6.4rem 2rem 4rem;
+  }
 }
-.footer-nav {
+.footer ul {
+  list-style: none;
+}
+.footer__top {
   display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: 4rem;
 }
-.footer-nav__nav {
+@media (max-width: 1024px) {
+  .footer__top {
+    flex-direction: column;
+  }
+}
+.footer__tagline {
+  max-width: 30ch;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+@media (max-width: 768px) {
+  .footer__tagline {
+    font-size: 3.2rem;
+  }
+}
+.footer__nav {
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
+  gap: 1.2rem;
+}
+@media (max-width: 1024px) {
+  .footer__nav {
+    align-items: flex-start;
+  }
+}
+.footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 1rem;
 }
-.footer-nav__nav .head {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+@media (max-width: 1024px) {
+  .footer__row {
+    justify-content: flex-start;
+  }
 }
-.footer-nav__nav a {
-  color: var(--admin-border);
-  text-decoration: underline;
-  display: flex;
-  gap: 0.5rem;
+.footer__pill {
+  display: inline-flex;
   align-items: center;
-  transition: all 0.4s ease-in;
-  font-style: italic;
-  font-weight: 300;
+  gap: 0.8rem;
+  padding: 1.1rem 2rem;
+  border: 1px solid var(--foreground);
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 1.5rem;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.footer-nav__nav a:hover {
-  color: var(--grey);
-  transform: scale(1.02) translateX(5px);
+@media (max-width: 768px) {
+  .footer__pill {
+    font-size: 1.8rem;
+    padding: 1.3rem 2.2rem;
+  }
 }
-.footer .copyright {
-  text-align: center;
-  color: var(--darker-grey);
-  font-size: 1.4rem;
-  font-weight: 300;
+.footer__pill:hover {
+  background: var(--foreground);
+  color: #c8beb3;
+}
+.footer__pill:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+.footer__pill--solid {
+  background: var(--foreground);
+  color: #c8beb3;
+}
+.footer__pill--solid:hover {
+  background: transparent;
+  color: var(--foreground);
+}
+.footer__icon {
+  font-size: 1.6rem;
+}
+@media (max-width: 768px) {
+  .footer__icon {
+    font-size: 2rem;
+  }
+}
+.footer__mark {
+  width: min(79.1rem, 100%);
+  aspect-ratio: 791/168;
+  margin: 9.6rem auto 0;
+  background: var(--foreground);
+  -webkit-mask: url("/Orisun.png") center/contain no-repeat;
+  mask: url("/Orisun.png") center/contain no-repeat;
+}
+@media (max-width: 768px) {
+  .footer__mark {
+    margin-top: 6.4rem;
+  }
+}
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 5.6rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+.footer__bottom p,
+.footer__bottom a {
+  font-size: 1.5rem;
+}
+@media (max-width: 768px) {
+  .footer__bottom p,
+  .footer__bottom a {
+    font-size: 1.7rem;
+  }
+}
+.footer__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--foreground);
+}
+.footer__top-link svg {
+  transition: transform 0.2s ease;
+}
+.footer__top-link:hover svg {
+  transform: translateY(-0.3rem);
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__pill,
+  .footer__top-link svg {
+    transition: none;
+  }
+}
 .nav-container {
   background: var(--white-smoke);
   position: fixed;
