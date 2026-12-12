@@ -3,22 +3,24 @@ import Image from "next/image";
 function AboutHero() {
   return (
     <>
-      <section className="about-hero" aria-labelledby="about-hero-title">
-        <Image
-          className="about-hero__image"
-          src="/ben-weber-uj3OTNT0sRM-unsplash.webp"
-          alt="A newsstand on a New York subway platform"
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 92vw"
-        />
-        <div className="about-hero__shade" />
-        <div className="about-hero__content">
-          <div>
-            <span className="about-hero__eyebrow">About Orisun</span>
-            <h1 id="about-hero-title">From vision to<br /> “Thoughts”.</h1>
+      <section className="page-hero">
+        <div className="about-hero" aria-labelledby="about-hero-title">
+          <Image
+            className="about-hero__image"
+            src="/ben-weber-uj3OTNT0sRM-unsplash.webp"
+            alt="A newsstand on a New York subway platform"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 92vw"
+          />
+          <div className="about-hero__shade" />
+          <div className="about-hero__content">
+            <div>
+              <span className="about-hero__eyebrow">About Orisun</span>
+              <h1 id="about-hero-title">From vision to<br /> “Thoughts”.</h1>
+            </div>
+            <p>Orisun reminds me of where I come from, the values I hold, and the need to always return to something true.</p>
           </div>
-          <p>Orisun reminds me of where I come from, the values I hold, and the need to always return to something true.</p>
         </div>
       </section>
 

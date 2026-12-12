@@ -585,26 +585,19 @@ h1 {
   position: relative;
   isolation: isolate;
   min-height: clamp(42rem, 44.5vw, 64rem);
-  margin: 0 7rem 4rem;
+  margin: 0;
   overflow: hidden;
   border-radius: 2rem;
   color: #fff;
   background: #111;
 }
-@media (max-width: 1024px) {
-  .about-hero {
-    margin-inline: 5rem;
-  }
-}
 @media (max-width: 880px) {
   .about-hero {
-    margin-inline: 4rem;
     min-height: 48rem;
   }
 }
 @media (max-width: 608px) {
   .about-hero {
-    margin-inline: 2rem;
     min-height: 58rem;
   }
 }

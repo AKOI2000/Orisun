@@ -4,15 +4,14 @@
   position: relative;
   isolation: isolate;
   min-height: clamp(42rem, 44.5vw, 64rem);
-  margin: 0 7rem 4rem;
+  margin: 0;
   overflow: hidden;
   border-radius: 2rem;
   color: #fff;
   background: #111;
 
-  @include respond(lg) { margin-inline: 5rem; }
-  @include respond(mdl) { margin-inline: 4rem; min-height: 48rem; }
-  @include respond(mds) { margin-inline: 2rem; min-height: 58rem; }
+  @include respond(mdl) { min-height: 48rem; }
+  @include respond(mds) { min-height: 58rem; }
 
   &__image { z-index: -2; object-fit: cover; object-position: center 52%; }
   &__shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.82), rgba(0,0,0,.04) 75%), linear-gradient(90deg, rgba(0,0,0,.18), transparent 70%); }
